@@ -1,0 +1,77 @@
+/* Auwal Abdullahi's Gallery - Abuja, Nigeria. Load using <script src="gallery.js" defer></script> */
+(() => {
+  'use strict';
+  const photos = [
+    { category: 'nature', title: 'Quiet Horizons', caption: 'Find beauty in stillness.', image: 'photo-1470770841072-f978cf4d019e', alt: 'Mountain lake and peaceful landscape' },
+    { category: 'city', title: 'City Lights', caption: 'Where ideas never sleep.', image: 'photo-1519501025264-65ba15a82390', alt: 'City skyline at night' },
+    { category: 'creative', title: 'Color Theory', caption: 'Bold ideas, bright colors.', image: 'photo-1541701494587-cb58502866ab', alt: 'Colorful abstract artwork' },
+    { category: 'nature', title: 'Into the Green', caption: 'A breath of fresh air.', image: 'photo-1441974231531-c6227db76b6e', alt: 'Sunlight filtering through a forest' },
+    { category: 'city', title: 'Urban Rhythm', caption: 'Patterns of everyday life.', image: 'photo-1480714378408-67cf0d13bc1b', alt: 'Modern city architecture' },
+    { category: 'creative', title: 'Make Something', caption: 'Every great idea starts somewhere.', image: 'photo-1494438639946-1ebd1d20bf85', alt: 'Cozy creative workspace' }
+  ];
+  const css = `
+    :root{color-scheme:dark;font-family:Inter,system-ui,Arial,sans-serif}*{box-sizing:border-box}
+    body{margin:0;color:#f7f9ff;min-height:100vh;background:radial-gradient(circle at 10% 0%,#25336c,transparent 40%),radial-gradient(circle at 90% 80%,#412257,transparent 40%),#0a1026}
+    .ag-header{max-width:1180px;margin:auto;padding:28px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+    .ag-brand{font-weight:850;font-size:1.1rem}.ag-brand span{color:#8cf5d9}
+    .ag-home{color:#fff;text-decoration:none;padding:11px 17px;border:1px solid #ffffff40;border-radius:999px;background:#ffffff0d}
+    .ag-home:hover{background:#ffffff25}.ag-main{max-width:1180px;margin:auto;padding:30px 24px 80px}
+    .ag-eyebrow{color:#8cf5d9;font-size:.8rem;letter-spacing:.19em;font-weight:800;text-transform:uppercase}
+    .ag-title{font-size:clamp(3rem,8vw,6.5rem);line-height:1.04;letter-spacing:-.075em;margin:16px 0}
+    .ag-title span{background:linear-gradient(100deg,#7fffd8,#a4b7ff,#f1a1ff);color:transparent;background-clip:text}
+    .ag-sub{color:#bac5df;max-width:610px;line-height:1.7;font-size:1.08rem;margin-bottom:35px}
+    .ag-filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+    .ag-filters button{cursor:pointer;border:1px solid #ffffff35;border-radius:100px;background:#ffffff10;color:#dce4f6;padding:10px 18px;font:inherit}
+    .ag-filters button[aria-pressed=true]{background:#9ff9df;color:#0a1026;border-color:#9ff9df;font-weight:800}
+    .ag-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+    .ag-tile{overflow:hidden;border-radius:22px;background:#ffffff12;border:1px solid #ffffff20;box-shadow:0 14px 35px #0002;transition:transform .25s}
+    .ag-tile:hover{transform:translateY(-5px)}.ag-photo{height:245px;overflow:hidden;background:linear-gradient(140deg,#455a96,#36235d)}
+    .ag-photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}.ag-tile:hover img{transform:scale(1.06)}
+    .ag-details{padding:19px 20px 22px}.ag-details h2{font-size:1.1rem;margin:0 0 7px}.ag-details p{color:#b6c3df;margin:0;font-size:.9rem}
+    .ag-tag{color:#9ff9df;font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;font-weight:800;margin-bottom:9px}
+    .ag-footer{text-align:center;padding:0 20px 35px;color:#8998ba;font-size:.86rem}
+    [hidden]{display:none!important}button:focus-visible,a:focus-visible{outline:3px solid #9ff9df;outline-offset:3px}
+    @media(max-width:800px){.ag-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:520px){.ag-grid{grid-template-columns:1fr}.ag-photo{height:260px}}
+  `;
+  function init() {
+    document.title = 'Gallery | Auwal Abdullahi';
+    const style = document.createElement('style');
+    style.textContent = css;
+    document.head.appendChild(style);
+    const root = document.getElementById('gallery-app') || document.body;
+    root.innerHTML = `
+      <header class="ag-header"><div class="ag-brand">Auwal<span>.</span> Gallery</div><nav><a class="ag-home" href="hello_auwal.html">← Back to Hello World</a></nav></header>
+      <main class="ag-main"><div class="ag-eyebrow">Curated moments · Abuja, Nigeria</div>
+      <h1 class="ag-title">Explore the <span>gallery.</span></h1>
+      <p class="ag-sub">Welcome to Auwal Abdullahi's visual corner. A little collection of places, textures, and moments that inspire creativity.</p>
+      <div class="ag-filters" role="group" aria-label="Filter gallery">
+        ${['all','nature','city','creative'].map(c => `<button type="button" data-filter="${c}" aria-pressed="${c === 'all'}">${c[0].toUpperCase()+c.slice(1)}</button>`).join('')}
+      </div><section class="ag-grid" aria-label="Photo gallery"></section></main>
+      <footer class="ag-footer">Made with ✦ by Auwal Abdullahi · Abuja, Nigeria</footer>`;
+    const grid = root.querySelector('.ag-grid');
+    photos.forEach(p => {
+      const tile = document.createElement('article');
+      tile.className = 'ag-tile';
+      tile.dataset.category = p.category;
+      const photo = document.createElement('div'); photo.className = 'ag-photo';
+      const img = document.createElement('img');
+      img.src = `https://images.unsplash.com/${p.image}?w=900&q=85`;
+      img.alt = p.alt; img.loading = 'lazy';
+      photo.appendChild(img);
+      const details = document.createElement('div'); details.className = 'ag-details';
+      const tag = document.createElement('div'); tag.className = 'ag-tag'; tag.textContent = p.category;
+      const title = document.createElement('h2'); title.textContent = p.title;
+      const caption = document.createElement('p'); caption.textContent = p.caption;
+      details.append(tag,title,caption); tile.append(photo,details); grid.appendChild(tile);
+    });
+    const buttons = root.querySelectorAll('[data-filter]');
+    buttons.forEach(button => button.addEventListener('click', () => {
+      const category = button.dataset.filter;
+      buttons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+      grid.querySelectorAll('[data-category]').forEach(tile => { tile.hidden = category !== 'all' && tile.dataset.category !== category; });
+    }));
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, {once:true});
+  else init();
+})();
